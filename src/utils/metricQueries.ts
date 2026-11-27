@@ -156,7 +156,12 @@ export function getRegionalObservations(regionId?: RegionId, companyId?: string,
 export function getDistinctPeriods(): string[] {
   if (!cachedDistinctPeriods) {
     const periods = new Set<string>();
-    METRIC_OBSERVATIONS.forEach((obs) => periods.add(obs.period));
+    METRIC_OBSERVATIONS.forEach((obs) => {
+      // Exclude isolated prior comparative quarters (e.g. 2025-Q3) that lack cross-OEM industry coverage
+      if (obs.period !== '2025-Q3') {
+        periods.add(obs.period);
+      }
+    });
     cachedDistinctPeriods = Array.from(periods).sort().reverse();
   }
   return cachedDistinctPeriods;
