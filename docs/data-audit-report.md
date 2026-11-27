@@ -1,9 +1,9 @@
 # AutoMetrics Intelligence — Complete Data Audit & Financial Accuracy Investigation Report
 
 **Status**: Current (Generated)  
-**Generated At**: 2026-11-27T21:31:58.170Z  
-**Audited Source Commit SHA**: 5e90cf5e611d7d5d18df95df283948f632bfb43d  
-**Report Generation Commit SHA**: 5e90cf5e611d7d5d18df95df283948f632bfb43d  
+**Generated At**: 2026-11-27T21:41:39.086Z  
+**Audited Source Commit SHA**: 5d0e0c94a241a2c4f4f0d28fcafafe51f97743ff  
+**Report Generation Commit SHA**: 5d0e0c94a241a2c4f4f0d28fcafafe51f97743ff  
 **Working Tree State**: dirty  
 **Audit Engine Version**: 3.2.0  
 **Data Registry Version**: 1.0.0  
@@ -104,7 +104,7 @@ The AutoMetrics audit engine strictly distinguishes 9 distinct verification and 
 | `npm run audit-data` | 0 | **PASS** | ═════════════════════════════════════════════════════════════════════════════ ✨ Scope-Safe Audit Passed with 0 blocking errors. (0 evidence-backed documented ex |
 | `npm run audit-data -- --strict` | 1 | **EXPECTED POLICY FAILURE** | ═════════════════════════════════════════════════════════════════════════════ ⚠️ Strict mode failed with 8 review findings. |
 | `npm run lint` | 0 | **PASS** | > autometrics-intelligence@1.0.0 lint > eslint src/ |
-| `npm run build` | 0 | **PASS** | dist/assets/SEO-C8akjCcr.js                           487.83 kB │ gzip: 53.44 kB ✓ built in 1.68s |
+| `npm run build` | 0 | **PASS** | dist/assets/data-registry-0d3nBKuE.js                 900.44 kB │ gzip: 151.91 kB ✓ built in 1.53s |
 
 ---
 
@@ -147,8 +147,8 @@ The 8 review findings represent legitimate, documented automotive reporting peri
 ---
 
 ### Audit Execution Metadata & Provenance
-- **Audited Source Commit SHA**: `5e90cf5e611d7d5d18df95df283948f632bfb43d`
-- **Generated at**: `2026-11-27T21:31:58.170Z`
+- **Audited Source Commit SHA**: `5d0e0c94a241a2c4f4f0d28fcafafe51f97743ff`
+- **Generated at**: `2026-11-27T21:41:39.086Z`
 - **Source claim validation**: `PASS`
 - **Data audit**: `PASS`
 - **Audit Scope & Provenance Policy**: The Audited Source Commit SHA binds to the authoritative data registry and verification engine state verified during the audit run. When independent, unrelated features (such as presentation-layer chart widgets or styling) are committed, this audit SHA remains specifically tied to the audited data state and is not automatically repointed to HEAD without re-auditing data integrity.

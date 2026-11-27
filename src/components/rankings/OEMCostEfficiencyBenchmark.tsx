@@ -157,7 +157,7 @@ export const OEMCostEfficiencyBenchmark: React.FC<OEMCostEfficiencyBenchmarkProp
         if (valB === null) return -1;
         return sortAscending ? Number(valA) - Number(valB) : Number(valB) - Number(valA);
       });
-  }, [processedRecords, searchQuery, sortField, sortAscending]);
+  }, [processedRecords, searchQuery, sortField, sortAscending, language]);
 
   const handleSort = (field: SortField) => {
     if (sortField === field) {

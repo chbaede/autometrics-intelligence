@@ -16,6 +16,46 @@ import {
   DataQualityReport,
 } from '../types/metrics';
 
+// Pre-computed index maps for O(1) query performance
+const obsByCompanyMap = new Map<string, MetricObservation[]>();
+const obsByMetricMap = new Map<string, MetricObservation[]>();
+const obsByPeriodMap = new Map<string, MetricObservation[]>();
+const obsByExactTripleMap = new Map<string, MetricObservation[]>();
+const obsByCompanyPeriodMap = new Map<string, MetricObservation[]>();
+let cachedDistinctPeriods: string[] | null = null;
+
+METRIC_OBSERVATIONS.forEach((obs) => {
+  // Index by company
+  if (!obsByCompanyMap.has(obs.companyId)) obsByCompanyMap.set(obs.companyId, []);
+  obsByCompanyMap.get(obs.companyId)!.push(obs);
+
+  // Index by metric
+  if (!obsByMetricMap.has(obs.metricId)) obsByMetricMap.set(obs.metricId, []);
+  obsByMetricMap.get(obs.metricId)!.push(obs);
+
+  // Index by period
+  if (!obsByPeriodMap.has(obs.period)) obsByPeriodMap.set(obs.period, []);
+  obsByPeriodMap.get(obs.period)!.push(obs);
+
+  // Index by exact (companyId, metricId, period)
+  const exactKey = `${obs.companyId}|${obs.metricId}|${obs.period}`;
+  if (!obsByExactTripleMap.has(exactKey)) obsByExactTripleMap.set(exactKey, []);
+  obsByExactTripleMap.get(exactKey)!.push(obs);
+
+  // Index by (companyId, period)
+  const compPeriodKey = `${obs.companyId}|${obs.period}`;
+  if (!obsByCompanyPeriodMap.has(compPeriodKey)) obsByCompanyPeriodMap.set(compPeriodKey, []);
+  obsByCompanyPeriodMap.get(compPeriodKey)!.push(obs);
+});
+
+// Sources index by company and period
+const sourceByCompanyPeriodMap = new Map<string, SourceDocument>();
+SOURCE_DOCUMENTS.forEach((doc) => {
+  if (doc.period) {
+    sourceByCompanyPeriodMap.set(`${doc.companyId}|${doc.period}`, doc);
+  }
+});
+
 export function getAllCompanies(): Company[] {
   return COMPANIES_REGISTRY;
 }
@@ -37,11 +77,11 @@ export function getSourceDocById(sourceDocId: string): SourceDocument | undefine
 }
 
 export function getObservationsByCompany(companyId: string): MetricObservation[] {
-  return METRIC_OBSERVATIONS.filter((obs) => obs.companyId === companyId);
+  return obsByCompanyMap.get(companyId) || [];
 }
 
 export function getObservationsByMetric(metricId: string): MetricObservation[] {
-  return METRIC_OBSERVATIONS.filter((obs) => obs.metricId === metricId);
+  return obsByMetricMap.get(metricId) || [];
 }
 
 export function getObservations(
@@ -49,7 +89,46 @@ export function getObservations(
   metricIds?: string[],
   period?: string
 ): MetricObservation[] {
-  return METRIC_OBSERVATIONS.filter((obs) => {
+  // Fast path 1: Single company, single metric, single period (O(1))
+  if (companyIds?.length === 1 && metricIds?.length === 1 && period) {
+    const key = `${companyIds[0]}|${metricIds[0]}|${period}`;
+    return obsByExactTripleMap.get(key) || [];
+  }
+
+  // Fast path 2: Single company, all metrics, single period (O(1))
+  if (companyIds?.length === 1 && (!metricIds || metricIds.length === 0) && period) {
+    const key = `${companyIds[0]}|${period}`;
+    return obsByCompanyPeriodMap.get(key) || [];
+  }
+
+  // Fast path 3: All companies, all metrics, single period (O(1))
+  if ((!companyIds || companyIds.length === 0) && (!metricIds || metricIds.length === 0) && period) {
+    return obsByPeriodMap.get(period) || [];
+  }
+
+  // Fast path 4: Single company, all periods, all metrics (O(1))
+  if (companyIds?.length === 1 && (!metricIds || metricIds.length === 0) && !period) {
+    return obsByCompanyMap.get(companyIds[0]) || [];
+  }
+
+  // Fast path 5: All companies, single metric, all periods (O(1))
+  if ((!companyIds || companyIds.length === 0) && metricIds?.length === 1 && !period) {
+    return obsByMetricMap.get(metricIds[0]) || [];
+  }
+
+  // Narrow candidate pool using the most selective index
+  let candidatePool: MetricObservation[];
+  if (period && obsByPeriodMap.has(period)) {
+    candidatePool = obsByPeriodMap.get(period)!;
+  } else if (companyIds?.length === 1 && obsByCompanyMap.has(companyIds[0])) {
+    candidatePool = obsByCompanyMap.get(companyIds[0])!;
+  } else if (metricIds?.length === 1 && obsByMetricMap.has(metricIds[0])) {
+    candidatePool = obsByMetricMap.get(metricIds[0])!;
+  } else {
+    candidatePool = METRIC_OBSERVATIONS;
+  }
+
+  return candidatePool.filter((obs) => {
     if (companyIds && companyIds.length > 0 && !companyIds.includes(obs.companyId)) return false;
     if (metricIds && metricIds.length > 0 && !metricIds.includes(obs.metricId)) return false;
     if (period && obs.period !== period) return false;
@@ -75,9 +154,12 @@ export function getRegionalObservations(regionId?: RegionId, companyId?: string,
 }
 
 export function getDistinctPeriods(): string[] {
-  const periods = new Set<string>();
-  METRIC_OBSERVATIONS.forEach((obs) => periods.add(obs.period));
-  return Array.from(periods).sort().reverse();
+  if (!cachedDistinctPeriods) {
+    const periods = new Set<string>();
+    METRIC_OBSERVATIONS.forEach((obs) => periods.add(obs.period));
+    cachedDistinctPeriods = Array.from(periods).sort().reverse();
+  }
+  return cachedDistinctPeriods;
 }
 
 export function getDataQualityReport(): DataQualityReport {
@@ -141,7 +223,7 @@ export function getCoverageMatrix(): {
   companies.forEach((comp) => {
     matrix[comp.id] = {};
     periods.forEach((p) => {
-      const obsList = METRIC_OBSERVATIONS.filter((o) => o.companyId === comp.id && o.period === p);
+      const obsList = obsByCompanyPeriodMap.get(`${comp.id}|${p}`) || [];
       if (obsList.length === 0) {
         const scheduled = getScheduledDisclosure(comp.id, p);
         if (scheduled) {
@@ -162,10 +244,8 @@ export function getCoverageMatrix(): {
         const hasNonComparable = obsList.some((o) => !o.isComparable);
         const status = hasNonComparable ? 'non_comparable' : 'available';
 
-        // Direct lookup for primary source document
-        let sourceDoc = SOURCE_DOCUMENTS.find(
-          (s) => s.companyId === comp.id && s.period === p
-        );
+        // Direct O(1) lookup for primary source document
+        let sourceDoc = sourceByCompanyPeriodMap.get(`${comp.id}|${p}`);
         if (!sourceDoc && obsList[0]?.sourceDocId) {
           sourceDoc = SOURCES_MAP[obsList[0].sourceDocId];
         }

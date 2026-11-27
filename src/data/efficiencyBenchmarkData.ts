@@ -2560,24 +2560,39 @@ export const EFFICIENCY_BENCHMARK_RECORDS: OEMEfficiencyRecord[] = [
   },
 ];
 
+// Fast O(1) Pre-Indexed Lookup Maps
+const recordsByPeriodMap = new Map<string, OEMEfficiencyRecord[]>();
+const recordByCompanyPeriodMap = new Map<string, OEMEfficiencyRecord>();
+const recordsByCompanyMap = new Map<string, OEMEfficiencyRecord[]>();
+
+EFFICIENCY_BENCHMARK_RECORDS.forEach((r) => {
+  if (!recordsByPeriodMap.has(r.period)) recordsByPeriodMap.set(r.period, []);
+  recordsByPeriodMap.get(r.period)!.push(r);
+
+  recordByCompanyPeriodMap.set(`${r.companyId}|${r.period}`, r);
+
+  if (!recordsByCompanyMap.has(r.companyId)) recordsByCompanyMap.set(r.companyId, []);
+  recordsByCompanyMap.get(r.companyId)!.push(r);
+});
+
+const AVAILABLE_EFFICIENCY_PERIODS: EfficiencyPeriod[] = ['2025-FY', '2024-FY', '2026-LTM-est'];
+
 // Helper Functions
 export function getAvailableEfficiencyPeriods(): EfficiencyPeriod[] {
-  return ['2025-FY', '2024-FY', '2026-LTM-est'];
+  return AVAILABLE_EFFICIENCY_PERIODS;
 }
 
 export function getEfficiencyRecordsByPeriod(period: string): OEMEfficiencyRecord[] {
-  return EFFICIENCY_BENCHMARK_RECORDS.filter((r) => r.period === period);
+  return recordsByPeriodMap.get(period) || [];
 }
 
 export function getCompanyEfficiencyRecord(
   companyId: string,
   period: string
 ): OEMEfficiencyRecord | undefined {
-  return EFFICIENCY_BENCHMARK_RECORDS.find(
-    (r) => r.companyId === companyId && r.period === period
-  );
+  return recordByCompanyPeriodMap.get(`${companyId}|${period}`);
 }
 
 export function getCompanyAllEfficiencyRecords(companyId: string): OEMEfficiencyRecord[] {
-  return EFFICIENCY_BENCHMARK_RECORDS.filter((r) => r.companyId === companyId);
+  return recordsByCompanyMap.get(companyId) || [];
 }

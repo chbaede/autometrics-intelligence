@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import {
   getAllCompanies,
@@ -8,7 +8,7 @@ import {
   getCompanyById,
 } from '../utils/metricQueries';
 import { getScheduledDisclosure } from '../data/scheduledDisclosures';
-import { MetricObservation, PeriodType, VolumeDefinition } from '../types/metrics';
+import { Company, MetricObservation, PeriodType, VolumeDefinition } from '../types/metrics';
 import {
   formatPeriodLabel,
   matchesVolumeFilter,
@@ -141,16 +141,23 @@ export const GlobalOverviewPage: React.FC = () => {
   };
 
   // Companies among selectedCompanies that recorded an operating loss in selectedPeriod
-  const lossCompaniesInPeriod = selectedCompanies
-    .filter((cid) => isCompanyLossInPeriod(cid, selectedPeriod))
-    .map((cid) => getCompanyById(cid))
-    .filter((c): c is NonNullable<typeof c> => Boolean(c));
+  const lossCompaniesInPeriod: Company[] = useMemo(() => {
+    return selectedCompanies
+      .filter((cid: string) => isCompanyLossInPeriod(cid, selectedPeriod))
+      .map((cid: string) => getCompanyById(cid))
+      .filter((c): c is Company => Boolean(c));
+  }, [selectedCompanies, selectedPeriod]);
 
-  const lossCompanyNames = lossCompaniesInPeriod.map((c) => c.shortName).join(', ');
-
-  const profitFilteredCompanyIds = selectedCompanies.filter((cid) =>
-    matchesPeriodProfitFilter(cid, selectedPeriod, profitFilterMode)
+  const lossCompanyNames = useMemo(
+    () => lossCompaniesInPeriod.map((c: Company) => c.shortName).join(', '),
+    [lossCompaniesInPeriod]
   );
+
+  const profitFilteredCompanyIds: string[] = useMemo(() => {
+    return selectedCompanies.filter((cid: string) =>
+      matchesPeriodProfitFilter(cid, selectedPeriod, profitFilterMode)
+    );
+  }, [selectedCompanies, selectedPeriod, profitFilterMode]);
 
   const profitFilterBadgeLabel =
     profitFilterMode === 'exclude_loss'
