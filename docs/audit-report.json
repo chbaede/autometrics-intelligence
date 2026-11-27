@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-11-12T12:37:36.672Z",
-  "sourceCommitSha": "12e61a983dd3b77cf262a85cbc3f1634884ef0e6",
-  "executionCommitSha": "12e61a983dd3b77cf262a85cbc3f1634884ef0e6",
-  "reportGenerationCommitSha": "12e61a983dd3b77cf262a85cbc3f1634884ef0e6",
+  "generatedAt": "2026-11-27T21:31:58.170Z",
+  "sourceCommitSha": "5e90cf5e611d7d5d18df95df283948f632bfb43d",
+  "executionCommitSha": "5e90cf5e611d7d5d18df95df283948f632bfb43d",
+  "reportGenerationCommitSha": "5e90cf5e611d7d5d18df95df283948f632bfb43d",
   "dataRegistryVersion": "1.0.0",
   "auditEngineVersion": "3.2.0",
   "workingTreeStatus": "dirty",
@@ -21,8 +21,8 @@
       "exitCode": 0,
       "status": "PASS",
       "summary": "> autometrics-intelligence@1.0.0 typecheck > tsc --noEmit",
-      "commitSha": "12e61a983dd3b77cf262a85cbc3f1634884ef0e6",
-      "executedAt": "2026-11-12T12:37:15.419Z"
+      "commitSha": "5e90cf5e611d7d5d18df95df283948f632bfb43d",
+      "executedAt": "2026-11-27T21:31:41.981Z"
     },
     {
       "command": "npm run validate-data",
@@ -30,8 +30,8 @@
       "exitCode": 0,
       "status": "PASS",
       "summary": "🗺️  Total Regional Observations: 401 ✨ Strict Data Validation Succeeded! Zero integrity or metadata errors detected.",
-      "commitSha": "12e61a983dd3b77cf262a85cbc3f1634884ef0e6",
-      "executedAt": "2026-11-12T12:37:18.762Z"
+      "commitSha": "5e90cf5e611d7d5d18df95df283948f632bfb43d",
+      "executedAt": "2026-11-27T21:31:45.000Z"
     },
     {
       "command": "npm run validate-source-claims",
@@ -39,8 +39,8 @@
       "exitCode": 0,
       "status": "PASS",
       "summary": "✨ Internal consistency validation passed: All 207 source claims across 39 documents match registered observations and document perimeters. ℹ️  Note: This confir",
-      "commitSha": "12e61a983dd3b77cf262a85cbc3f1634884ef0e6",
-      "executedAt": "2026-11-12T12:37:19.230Z"
+      "commitSha": "5e90cf5e611d7d5d18df95df283948f632bfb43d",
+      "executedAt": "2026-11-27T21:31:45.286Z"
     },
     {
       "command": "npm test",
@@ -48,8 +48,8 @@
       "exitCode": 0,
       "status": "PASS",
       "summary": "ALL PHASE 2 COST & EFFICIENCY BENCHMARK TESTS PASSED (100%) =============================================================",
-      "commitSha": "12e61a983dd3b77cf262a85cbc3f1634884ef0e6",
-      "executedAt": "2026-11-12T12:37:19.645Z"
+      "commitSha": "5e90cf5e611d7d5d18df95df283948f632bfb43d",
+      "executedAt": "2026-11-27T21:31:45.565Z"
     },
     {
       "command": "npm run audit-data",
@@ -57,8 +57,8 @@
       "exitCode": 0,
       "status": "PASS",
       "summary": "═════════════════════════════════════════════════════════════════════════════ ✨ Scope-Safe Audit Passed with 0 blocking errors. (0 evidence-backed documented ex",
-      "commitSha": "12e61a983dd3b77cf262a85cbc3f1634884ef0e6",
-      "executedAt": "2026-11-12T12:37:27.366Z"
+      "commitSha": "5e90cf5e611d7d5d18df95df283948f632bfb43d",
+      "executedAt": "2026-11-27T21:31:50.894Z"
     },
     {
       "command": "npm run audit-data -- --strict",
@@ -66,8 +66,8 @@
       "exitCode": 1,
       "status": "EXPECTED_POLICY_FAILURE",
       "summary": "═════════════════════════════════════════════════════════════════════════════ ⚠️ Strict mode failed with 8 review findings.",
-      "commitSha": "12e61a983dd3b77cf262a85cbc3f1634884ef0e6",
-      "executedAt": "2026-11-12T12:37:28.337Z"
+      "commitSha": "5e90cf5e611d7d5d18df95df283948f632bfb43d",
+      "executedAt": "2026-11-27T21:31:51.404Z"
     },
     {
       "command": "npm run lint",
@@ -75,17 +75,17 @@
       "exitCode": 0,
       "status": "PASS",
       "summary": "> autometrics-intelligence@1.0.0 lint > eslint src/",
-      "commitSha": "12e61a983dd3b77cf262a85cbc3f1634884ef0e6",
-      "executedAt": "2026-11-12T12:37:29.301Z"
+      "commitSha": "5e90cf5e611d7d5d18df95df283948f632bfb43d",
+      "executedAt": "2026-11-27T21:31:51.926Z"
     },
     {
       "command": "npm run build",
       "executed": true,
       "exitCode": 0,
       "status": "PASS",
-      "summary": "dist/assets/SEO-C8akjCcr.js                           487.83 kB │ gzip: 53.44 kB ✓ built in 1.93s",
-      "commitSha": "12e61a983dd3b77cf262a85cbc3f1634884ef0e6",
-      "executedAt": "2026-11-12T12:37:30.922Z"
+      "summary": "dist/assets/SEO-C8akjCcr.js                           487.83 kB │ gzip: 53.44 kB ✓ built in 1.68s",
+      "commitSha": "5e90cf5e611d7d5d18df95df283948f632bfb43d",
+      "executedAt": "2026-11-27T21:31:53.314Z"
     }
   ],
   "counts": {

@@ -2,13 +2,13 @@
 
 ## Audit Status
 
-**Audited Source Commit:** 12e61a983dd3b77cf262a85cbc3f1634884ef0e6  
-**Report Generation Commit:** 12e61a983dd3b77cf262a85cbc3f1634884ef0e6  
+**Audited Source Commit:** 5e90cf5e611d7d5d18df95df283948f632bfb43d  
+**Report Generation Commit:** 5e90cf5e611d7d5d18df95df283948f632bfb43d  
 **Working Tree:** dirty  
 **Audit Engine:** 3.2.0  
 **Data Registry:** 1.0.0  
-**Generated:** 2026-11-12T12:37:36.672Z  
-**Node.js:** v22.21.1  
+**Generated:** 2026-11-27T21:31:58.170Z  
+**Node.js:** v26.13.1  
 **Branch:** main
 
 ---
@@ -24,7 +24,7 @@
 | `npm run audit-data` | ✅ PASS (exit 0): ═════════════════════════════════════════════════════════════════════════════ ✨ Scope-Safe Audit Passed with 0 blocking errors. (0 evidence-backed documented ex |
 | `npm run audit-data -- --strict` | ⚠️ EXPECTED POLICY FAILURE (exit 1): ═════════════════════════════════════════════════════════════════════════════ ⚠️ Strict mode failed with 8 review findings. |
 | `npm run lint` | ✅ PASS (exit 0): > autometrics-intelligence@1.0.0 lint > eslint src/ |
-| `npm run build` | ✅ PASS (exit 0): dist/assets/SEO-C8akjCcr.js                           487.83 kB │ gzip: 53.44 kB ✓ built in 1.93s |
+| `npm run build` | ✅ PASS (exit 0): dist/assets/SEO-C8akjCcr.js                           487.83 kB │ gzip: 53.44 kB ✓ built in 1.68s |
 
 ---
 

@@ -89,7 +89,7 @@ export const EFFICIENCY_BENCHMARK_RECORDS: OEMEfficiencyRecord[] = [
     vehicleShipmentsWholesale: 2380.0,
     comparableVolumeUsed: 2401.0,
     volumeTypeUsed: 'retail_deliveries',
-    revenuePerEmployee: 876794,
+    revenuePerEmployee: 876777,
     profitPerEmployee: 82984,
     revenuePerVehicle: 46314,
     profitPerVehicle: 4082,
@@ -839,7 +839,7 @@ export const EFFICIENCY_BENCHMARK_RECORDS: OEMEfficiencyRecord[] = [
     volumeTypeUsed: 'wholesale_shipments',
     revenuePerEmployee: 1461176471, // KRW 14.6억 / employee
     profitPerEmployee: 89960784, // KRW 8,996만 / employee
-    revenuePerVehicle: 35037701, // KRW 3,504만 / vehicle
+    revenuePerVehicle: 35037696, // KRW 3,504만 / vehicle
     profitPerVehicle: 2223081, // KRW 222만 / vehicle
     rdIntensity: 2.20,
     capexIntensity: 4.40,
@@ -885,7 +885,7 @@ export const EFFICIENCY_BENCHMARK_RECORDS: OEMEfficiencyRecord[] = [
     vehicleShipmentsWholesale: 4140.0,
     comparableVolumeUsed: 4140.0,
     volumeTypeUsed: 'wholesale_shipments',
-    revenuePerEmployee: 1386315623,
+    revenuePerEmployee: 1386315631,
     profitPerEmployee: 117794110,
     revenuePerVehicle: 33333333,
     profitPerVehicle: 2922705,
@@ -1044,8 +1044,8 @@ export const EFFICIENCY_BENCHMARK_RECORDS: OEMEfficiencyRecord[] = [
     vehicleShipmentsWholesale: 3085.8,
     comparableVolumeUsed: 3085.8,
     volumeTypeUsed: 'wholesale_shipments',
-    revenuePerEmployee: 1789547093,
-    profitPerEmployee: 207587356,
+    revenuePerEmployee: 1789546913,
+    profitPerEmployee: 207587435,
     revenuePerVehicle: 31272280,
     profitPerVehicle: 3661935,
     rdIntensity: 2.20,
